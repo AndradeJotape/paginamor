@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Segurança Macabro</title>
+    <style>
+        /* --- CSS: Estilização e Animações --- */
+        
+        /* Fonte estilo terror */
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Roboto+Mono:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505; /* Preto profundo */
+            color: #ff0000; /* Vermelho sangue */
+            font-family: 'Roboto Mono', monospace;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-image: radial-gradient(circle, #1a0000 0%, #000000 80%);
+        }
+
+        /* Animação de pulsação no fundo (respiração do maligno) */
+        @keyframes pulse {
+            0% { box-shadow: inset 0 0 50px #300000; }
+            50% { box-shadow: inset 0 0 150px #520000; }
+            100% { box-shadow: inset 0 0 50px #300000; }
+        }
+
+        body {
+            animation: pulse 4s infinite ease-in-out;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            padding: 20px;
+            border: 1px solid #300000;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        h1 {
+            font-family: 'Creepster', cursive;
+            font-size: 3rem;
+            text-shadow: 2px 2px 0px #570000;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        /* Input estilizado como um buraco ou veia */
+        input[type="text"] {
+            background: #000;
+            border: 2px solid #570000;
+            color: #ff0000;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-family: 'Roboto Mono', monospace;
+            outline: none;
+            width: 300px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff0000;
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        /* Efeito de sangue escorrendo no input (visual) */
+        input[type="text"]::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background: #ff0000;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        input[type="text"]:focus::after {
+            opacity: 1;
+        }
+
+        /* Botão */
+        button {
+            margin-top: 20px;
+            background: #300000;
+            color: #ff0000;
+            border: 1px solid #ff0000;
+            padding: 10px 30px;
+            font-family: 'Creepster', cursive;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #ff0000;
+            color: #000;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        /* Mensagem de Resultado */
+        #message {
+            margin-top: 30px;
+            font-size: 1.2rem;
+            min-height: 50px;
+            font-weight: bold;
+        }
+
+        /* Animação de erro (tremor) */
+        .shake {
+            animation: shake 0.5s;
+            color: #ff4444 !important;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Digite aqui a sua resposta</h1>
+        
+        <input type="text" id="answerInput" placeholder="..." autocomplete="off">
+        <br>
+        <button onclick="checkAnswer()">Enviar</button>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        /* --- JavaScript: Lógica --- */
+
+        function checkAnswer() {
+            const input = document.getElementById('answerInput').value;
+            const messageBox = document.getElementById('message');
+            const inputField = document.getElementById('answerInput');
+
+            // Limpa mensagem anterior e remove classes de animação
+            messageBox.classList.remove('shake');
+            void messageBox.offsetWidth; // Truque para resetar animação
+
+            // Verifica a resposta
+            if (input.trim() === "70") {
+                // Resposta Correta
+                messageBox.style.color = "#ffcccc"; // Um vermelho mais claro/quase branco
+                messageBox.innerHTML = "Ok, resposta correta, mas onde tudo começou esconde segredos, e talvez debaixo do grande ponto vermelho, você saiba por onde prosseguir...";
+                
+                // Efeito visual no input
+                inputField.style.borderColor = "#00ff00";
+                inputField.style.color = "#00ff00";
+                inputField.disabled = true; // Bloqueia o input
+                
+            } else {
+                // Resposta Errada
+                messageBox.style.color = "#ff0000";
+                messageBox.innerText = "Resposta errada, tenta denovo gatinha KKKKK";
+                
+                // Adiciona o tremor (shake)
+                messageBox.classList.add('shake');
+                
+                // Efeito visual no input
+                inputField.value = "";
+            }
+        }
+
+        // Permite enviar pressionando Enter
+        document.getElementById("answerInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                checkAnswer();
+            }
+        });
+    </script>
+</body>
+</html>
